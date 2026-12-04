@@ -6,6 +6,8 @@ export interface User {
   phone: string;
   roles: Role[];
   activeRole: Role;
+  /** True from sign-up until the sign-up fee is paid. Only paying it is open until then. */
+  signupFeeDue: boolean;
 }
 
 export interface Session {
@@ -30,6 +32,7 @@ const BASE_URL = `${import.meta.env.VITE_API_URL ?? ""}/api/v1`;
 let accessToken: string | null = null;
 let refreshInFlight: Promise<Session> | null = null;
 let onSessionExpired: () => void = () => {};
+let onFeeDue: () => void = () => {};
 
 export function setAccessToken(token: string | null): void {
   accessToken = token;
@@ -37,6 +40,11 @@ export function setAccessToken(token: string | null): void {
 
 export function setSessionExpiredHandler(handler: () => void): void {
   onSessionExpired = handler;
+}
+
+/** Called when the API says the sign-up fee is unpaid, so the app can go to the payment page. */
+export function setFeeDueHandler(handler: () => void): void {
+  onFeeDue = handler;
 }
 
 async function send<T>(path: string, method: string, body: unknown): Promise<T> {
@@ -53,6 +61,7 @@ async function send<T>(path: string, method: string, body: unknown): Promise<T> 
   if (response.status === 204) return undefined as T;
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
+    if (response.status === 402 && data.code === "SIGNUP_FEE_DUE") onFeeDue();
     throw new ApiError(response.status, data.code ?? "ERROR", data.message ?? "Request failed", data.retryAfter);
   }
   return data as T;

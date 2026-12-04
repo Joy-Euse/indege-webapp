@@ -9,6 +9,8 @@ import { ErrorBanner, PasswordField, PhoneField, SubmitButton, TextField } from 
 import { Dual, Stacked } from "../components/Text";
 import type { StringKey } from "../i18n/strings";
 import { api } from "../lib/api";
+import { useSignupFee } from "../lib/billing";
+import { formatRwf } from "../lib/jobs";
 import { normalizePhone } from "../lib/phone";
 import { registerSchema } from "../lib/validation";
 
@@ -22,6 +24,7 @@ const ROLE_OPTIONS: { value: RegisterValues["role"]; icon: LucideIcon; title: St
 
 export function Register() {
   const navigate = useNavigate();
+  const fee = useSignupFee();
   const { register, handleSubmit, formState: { errors } } = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
   });
@@ -38,7 +41,16 @@ export function Register() {
   return (
     <AuthLayout
       title="createAccount"
-      intro={<Stacked k="registerIntro" />}
+      intro={
+        <>
+          <Stacked k="registerIntro" />
+          {fee.data ? (
+            <p className="mt-2 inline-block rounded-full bg-secondary-soft px-3 py-1 text-xs font-bold text-secondary-dark">
+              <Dual k="signupFeeLine" rwClassName="font-medium" />: {formatRwf(fee.data)}
+            </p>
+          ) : null}
+        </>
+      }
       footer={
         <p className="text-center text-sm text-muted">
           <Dual k="haveAccount" />{" "}

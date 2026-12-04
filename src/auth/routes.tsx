@@ -18,6 +18,13 @@ export function RequireAuth() {
   return <Outlet />;
 }
 
+/** For the app itself. An account whose sign-up fee is unpaid goes to pay it first. */
+export function RequireSignupPaid() {
+  const { state } = useAuth();
+  if (state.status === "authenticated" && state.user.signupFeeDue) return <Navigate to="/join/pay" replace />;
+  return <Outlet />;
+}
+
 /** For log in and sign up. People already signed in go to their dashboard. */
 export function AnonymousOnly() {
   const { state } = useAuth();

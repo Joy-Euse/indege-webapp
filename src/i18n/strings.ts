@@ -12,11 +12,12 @@ export const strings = {
   logIn: { en: "Log in", rw: "Injira" },
   or: { en: "OR", rw: "CYANGWA" },
   noAccount: { en: "Don't have an account?", rw: "Nta konti ufite?" },
-  signUpAction: { en: "Create one for free", rw: "Iyandikishe ku buntu" }, // DRAFT
-  createFreeAccount: { en: "Create a free account", rw: "Iyandikishe ku buntu" }, // DRAFT
+  signUpAction: { en: "Create one", rw: "Iyandikishe" }, // DRAFT
+  createFreeAccount: { en: "Create an account", rw: "Fungura konti" }, // DRAFT
   loginRouting: { en: "One login for Umukiriya (Customer) and Umukozi (Worker) accounts.", rw: "Kwinjira kumwe ku bakiriya n'abakozi." }, // DRAFT
   phoneHint: { en: "MTN and Airtel Rwanda numbers", rw: "Nimero za MTN na Airtel" }, // DRAFT
-  trustLine: { en: "Free to join. Every phone number is confirmed by SMS.", rw: "Kwiyandikisha ni ubuntu. Nimero yose yemezwa na SMS." }, // DRAFT
+  trustLine: { en: "Every phone number is confirmed by SMS.", rw: "Nimero yose yemezwa na SMS." }, // DRAFT
+  signupFeeLine: { en: "Joining costs a one-time fee of", rw: "Kwiyandikisha bisaba kwishyura rimwe gusa" }, // DRAFT
   showPassword: { en: "Show password", rw: "Erekana ijambobanga" }, // DRAFT
   hidePassword: { en: "Hide password", rw: "Hisha ijambobanga" }, // DRAFT
 
@@ -83,6 +84,9 @@ export const strings = {
   categoryCourier: { en: "Courier", rw: "Iposita" },
   categoryDomestic: { en: "Domestic", rw: "Ubufasha" },
   categoryHospitality: { en: "Hospitality", rw: "Amafunguro" },
+  // DRAFT Kinyarwanda: not from the designs, check with a native speaker
+  categoryPhotography: { en: "Photography", rw: "Gufotora" },
+  categoryVideoEditing: { en: "Video editing", rw: "Gutunganya amashusho" },
 
   // Job statuses (all DRAFT apart from "Yatangiye")
   statusOpen: { en: "Open", rw: "Irafunguye" },
@@ -113,8 +117,8 @@ export const strings = {
   postJobAction: { en: "Post job", rw: "Shyiraho akazi" },
   saveChanges: { en: "Save changes", rw: "Bika impinduka" },
   paymentNotice: {
-    en: "You pay the worker directly, by cash or mobile money. INDEGE records the agreed wage but is not responsible for unverified cash payments.",
-    rw: "Wishyura umukozi ubwawe, mu ntoki cyangwa kuri mobile money. INDEGE yandika igihembo mwumvikanye ariko ntiryozwa amafaranga atanzwe mu ntoki atagenzuwe.",
+    en: "Pay the worker through INDEGE by mobile money or card, and it goes straight to their mobile money. Cash is paid by hand: INDEGE records it but is not responsible for unverified cash payments.",
+    rw: "Ishyura umukozi unyuze kuri INDEGE ukoresheje mobile money cyangwa ikarita, amafaranga amugere kuri mobile money ye. Amafaranga yo mu ntoki atangwa n'intoki: INDEGE irayandika ariko ntiryozwa amafaranga atanzwe mu ntoki atagenzuwe.",
   },
 
   // Job details (all DRAFT)
@@ -205,14 +209,18 @@ export const strings = {
   yourApplication: { en: "Your application", rw: "Ubusabe bwawe" },
   errMessageLong: { en: "Use at most 300 characters", rw: "Koresha inyuguti zitarenze 300" },
   workerPaymentNotice: {
-    en: "The customer pays you directly, by cash or mobile money. INDEGE records the agreed wage but is not responsible for unverified cash payments.",
-    rw: "Umukiriya akwishyura ubwe, mu ntoki cyangwa kuri mobile money. INDEGE yandika igihembo mwumvikanye ariko ntiryozwa amafaranga atanzwe mu ntoki atagenzuwe.",
+    en: "Customers pay through INDEGE by mobile money or card, and INDEGE sends it to your mobile money. Cash is paid by hand: INDEGE records it but is not responsible for unverified cash payments.",
+    rw: "Abakiriya bishyura banyuze kuri INDEGE bakoresheje mobile money cyangwa ikarita, INDEGE ikayoherereza kuri mobile money yawe. Amafaranga yo mu ntoki atangwa n'intoki: INDEGE irayandika ariko ntiryozwa amafaranga atanzwe mu ntoki atagenzuwe.",
   },
   // Finishing a job and its payment (all DRAFT)
   payTitle: { en: "Payment", rw: "Kwishyura" },
   payCash: { en: "Cash", rw: "Mu ntoki" },
   payMobileMoney: { en: "Mobile money", rw: "Mobile money" },
-  payNotYet: { en: "Not paid yet", rw: "Ntarishyura" },
+  payCard: { en: "Card", rw: "Ikarita" },
+  payMobileMoneyText: { en: "MTN MoMo or Airtel Money. Approve with your PIN.", rw: "MTN MoMo cyangwa Airtel Money. Emeza ukoresheje PIN yawe." },
+  payCardText: { en: "Visa or Mastercard, on a secure payment page.", rw: "Visa cyangwa Mastercard, ku rupapuro rwizewe rwo kwishyuriraho." },
+  payCashText: { en: "Paid by hand. Not through INDEGE.", rw: "Bitangwa n'intoki. Ntibinyura kuri INDEGE." },
+  payStatusSending: { en: "On its way", rw: "Biri mu nzira" },
   payAmount: { en: "Wage", rw: "Igihembo" },
   payPaidBy: { en: "Paid by", rw: "Byishyuwe" },
   payDoneOn: { en: "Done on", rw: "Byarangiye ku wa" },
@@ -220,32 +228,27 @@ export const strings = {
   payStatusToConfirm: { en: "To confirm", rw: "Byemeze" },
   payStatusDisputed: { en: "Not received", rw: "Ntibyagezeho" },
   payStatusReceived: { en: "Received", rw: "Byakiriwe" },
-  payNotStarted: { en: "You can mark this job done once it has started:", rw: "Uzashobora kwemeza ko akazi karangiye kamaze gutangira:" },
+  payNotStarted: { en: "You can pay the worker once the job has started:", rw: "Uzashobora kwishyura umukozi akazi kamaze gutangira:" },
   payMarkDoneText: {
-    en: "When the work is finished, mark the job done and say how you paid the worker.",
-    rw: "Akazi nikarangira, emeza ko karangiye kandi uvuge uko wishyuye umukozi.",
+    en: "When the work is finished, pay the worker here by mobile money or card. Paying also marks the job done. Paid in cash? Say so instead.",
+    rw: "Akazi nikarangira, ishyura umukozi hano ukoresheje mobile money cyangwa ikarita. Kwishyura binemeza ko akazi karangiye. Wishyuye mu ntoki? Bivuge aho.",
   },
-  payMarkDone: { en: "Mark job as done", rw: "Emeza ko akazi karangiye" },
-  payConfirmDone: { en: "Mark done", rw: "Emeza" },
-  payHowDidYouPay: { en: "How did you pay the worker?", rw: "Wishyuye umukozi ute?" },
-  payHowWereYouPaid: { en: "How were you paid?", rw: "Wishyuwe ute?" },
-  payRecord: { en: "Record payment", rw: "Andika ko wishyuye" },
   payCustomerUnpaid: {
-    en: "This job is done. Record the payment once you've paid the worker.",
-    rw: "Aka kazi karangiye. Andika ko wishyuye umaze kwishyura umukozi.",
+    en: "This job is done. Pay the worker here, or say you paid in cash.",
+    rw: "Aka kazi karangiye. Ishyura umukozi hano, cyangwa uvuge ko wishyuye mu ntoki.",
   },
   payCustomerToConfirm: {
     en: "Waiting for the worker to confirm they received it.",
     rw: "Dutegereje ko umukozi yemeza ko yabyakiriye.",
   },
   payCustomerDisputed: {
-    en: "The worker says this payment hasn't reached them. Check with them, then record it again once it's sorted.",
-    rw: "Umukozi avuga ko aya mafaranga atamugezeho. Vugana na we, hanyuma wongere wandike bimaze gukemuka.",
+    en: "The worker says this payment hasn't reached them. Check with them, then pay here or record the cash again.",
+    rw: "Umukozi avuga ko aya mafaranga atamugezeho. Vugana na we, hanyuma wishyure hano cyangwa wongere wandike amafaranga yo mu ntoki.",
   },
   payCustomerReceived: { en: "The worker confirmed they received this payment.", rw: "Umukozi yemeje ko yakiriye aya mafaranga." },
   payWorkerNotDone: {
-    en: "Once the customer pays you, record it here. That also marks the job done.",
-    rw: "Umukiriya namara kukwishyura, byandike hano. Bizanemeza ko akazi karangiye.",
+    en: "The customer can pay you here by mobile money or card. If they pay you in cash, record it here. That also marks the job done.",
+    rw: "Umukiriya ashobora kukwishyura hano akoresheje mobile money cyangwa ikarita. Nakwishyura mu ntoki, byandike hano. Bizanemeza ko akazi karangiye.",
   },
   payWorkerUnpaid: {
     en: "The job is done and waiting for payment. Record it here when you're paid.",
@@ -262,7 +265,90 @@ export const strings = {
   },
   payYesReceived: { en: "Yes, I got it", rw: "Yego, narabibonye" },
   payNotReceived: { en: "No, not yet", rw: "Oya, ntarabibona" },
-  payIWasPaid: { en: "I've been paid", rw: "Narishyuwe" },
+
+  payCustomerSending: {
+    en: "You paid through INDEGE. We're sending it to the worker's mobile money.",
+    rw: "Wishyuye unyuze kuri INDEGE. Turimo kuyoherereza umukozi kuri mobile money ye.",
+  },
+  payCustomerSendFailed: {
+    en: "You paid through INDEGE, but we couldn't send it to the worker yet. We're looking into it, and you don't need to pay again.",
+    rw: "Wishyuye unyuze kuri INDEGE, ariko ntiturabasha kuyoherereza umukozi. Turimo kubikurikirana, kandi ntugomba kongera kwishyura.",
+  },
+  payCustomerInAppReceived: {
+    en: "You paid through INDEGE and it reached the worker's mobile money.",
+    rw: "Wishyuye unyuze kuri INDEGE kandi amafaranga yageze kuri mobile money y'umukozi.",
+  },
+  payWorkerSending: {
+    en: "The customer paid through INDEGE. It's on its way to your mobile money.",
+    rw: "Umukiriya yishyuye anyuze kuri INDEGE. Amafaranga ari mu nzira agana kuri mobile money yawe.",
+  },
+  payWorkerSendFailed: {
+    en: "The customer paid, but we couldn't send it to your mobile money yet. We're looking into it. Check your pay number in Settings.",
+    rw: "Umukiriya yarishyuye, ariko ntiturabasha kuyohereza kuri mobile money yawe. Turimo kubikurikirana. Reba nimero wakiriraho amafaranga mu Igenamiterere.",
+  },
+  payWorkerInAppReceived: {
+    en: "Paid through INDEGE and sent to your mobile money. It counts in your earnings.",
+    rw: "Byishyuwe binyuze kuri INDEGE byoherezwa kuri mobile money yawe. Bibarirwa mu byo winjije.",
+  },
+  payHowToPay: { en: "How do you want to pay?", rw: "Urashaka kwishyura ute?" },
+  payNow: { en: "Pay", rw: "Ishyura" },
+  payMarkDoneCash: { en: "Mark done, paid in cash", rw: "Emeza ko karangiye, nishyuye mu ntoki" },
+  payMarkDoneLater: { en: "Mark done, pay later", rw: "Emeza ko karangiye, nzishyura nyuma" },
+  payRecordCash: { en: "I paid in cash", rw: "Nishyuye mu ntoki" },
+  payIWasPaidCash: { en: "I was paid in cash", rw: "Nishyuwe mu ntoki" },
+  payFromNumber: { en: "Mobile money number to pay from", rw: "Nimero ya mobile money uzishyuraho" },
+  payPromptSent: { en: "Check your phone", rw: "Reba kuri telefone yawe" },
+  payPromptText: {
+    en: "We asked this number to approve the payment. Enter your mobile money PIN on the phone. If no request appears, check your mobile money menu for payments waiting for approval.",
+    rw: "Twasabye iyi nimero kwemeza kwishyura. Andika PIN ya mobile money kuri telefone. Niba nta busabe bubonetse, reba muri menu ya mobile money ahari ubwishyu butegereje kwemezwa.",
+  },
+  payWaiting: { en: "Waiting for approval", rw: "Dutegereje ko byemezwa" },
+  payCardWaiting: { en: "Finish paying on the card payment page.", rw: "Rangiriza kwishyura ku rupapuro rwo kwishyura n'ikarita." },
+  payOpenCardPage: { en: "Go to card payment", rw: "Jya kwishyura n'ikarita" },
+  payFailedTitle: { en: "The payment didn't go through", rw: "Kwishyura ntibyakunze" },
+  paySucceededTitle: { en: "Payment received", rw: "Ubwishyu bwakiriwe" },
+  payTryAgain: { en: "Try again", rw: "Ongera ugerageze" },
+  payChecking: { en: "Checking your payment", rw: "Turimo kureba ubwishyu bwawe" },
+  payContinue: { en: "Continue", rw: "Komeza" },
+  payBackToJob: { en: "Back to the job", rw: "Subira ku kazi" },
+
+  // Sign-up fee (all DRAFT)
+  joinPayTitle: { en: "One last step", rw: "Intambwe ya nyuma" },
+  joinPayIntro: {
+    en: "Your number is confirmed. Pay the one-time sign-up fee to start using INDEGE.",
+    rw: "Nimero yawe yemejwe. Ishyura amafaranga yo kwiyandikisha rimwe gusa kugira ngo utangire gukoresha INDEGE.",
+  },
+  joinPayFee: { en: "Sign-up fee, paid once", rw: "Amafaranga yo kwiyandikisha, yishyurwa rimwe" },
+  joinPayLogOut: { en: "Log out and pay later", rw: "Sohoka, uzishyure nyuma" },
+
+  // Test payment page (all DRAFT)
+  testCardTitle: { en: "Test card payment", rw: "Igerageza ryo kwishyura n'ikarita" },
+  testCardText: {
+    en: "INDEGE is using its test payment service, so no money moves and no card is needed. Choose what should happen.",
+    rw: "INDEGE irakoresha serivisi y'igerageza yo kwishyura, nta mafaranga yimuka kandi nta karita ikenewe. Hitamo ibigomba kuba.",
+  },
+  testCardApprove: { en: "Approve payment", rw: "Emeza kwishyura" },
+  testCardDecline: { en: "Decline payment", rw: "Anga kwishyura" },
+
+  // Where workers get paid (all DRAFT)
+  tabPayout: { en: "Getting paid", rw: "Kwishyurwa" },
+  payoutTitle: { en: "Your pay number", rw: "Nimero wakiriraho amafaranga" },
+  payoutIntro: {
+    en: "When a customer pays through INDEGE, we send your wage to this mobile money number.",
+    rw: "Iyo umukiriya yishyuye anyuze kuri INDEGE, tukoherereza igihembo cyawe kuri iyi nimero ya mobile money.",
+  },
+  payoutAccountNumber: { en: "Your account number", rw: "Nimero ya konti yawe" },
+  payoutOtherNumber: { en: "A different number", rw: "Indi nimero" },
+  payoutChange: { en: "Use another number", rw: "Koresha indi nimero" },
+  payoutChangeText: {
+    en: "For your safety we ask for your password, then send a code to the new number to confirm it's yours.",
+    rw: "Ku bw'umutekano wawe turagusaba ijambobanga, hanyuma twohereze kode kuri nimero nshya kugira ngo twemeze ko ari iyawe.",
+  },
+  payoutSendCode: { en: "Send code", rw: "Ohereza kode" },
+  payoutCodeSent: { en: "Enter the code we sent to", rw: "Andika kode twohereje kuri" },
+  payoutConfirm: { en: "Confirm number", rw: "Emeza nimero" },
+  payoutSaved: { en: "Your pay number is saved.", rw: "Nimero wakiriraho amafaranga yabitswe." },
+  payoutUseAccount: { en: "Go back to my account number", rw: "Subira kuri nimero ya konti yanjye" },
 
   payStatusAwaitingWorker: { en: "Paid, unconfirmed", rw: "Byishyuwe, bitaremezwa" },
   payStatusConfirmed: { en: "Confirmed", rw: "Byemejwe" },
@@ -564,6 +650,18 @@ export const strings = {
   PAYMENT_NOT_RECORDED: { en: "The customer hasn't recorded a payment yet.", rw: "Umukiriya ntarandika ko yishyuye." },
   NOT_HIRED: { en: "Only the hired worker can do this.", rw: "Umukozi wahawe akazi ni we wenyine ushobora kubikora." },
   TRY_AGAIN: { en: "This job just changed. Please try again.", rw: "Aka kazi kahindutse. Ongera ugerageze." },
+  SIGNUP_FEE_DUE: { en: "Pay the sign-up fee to start using INDEGE.", rw: "Ishyura amafaranga yo kwiyandikisha kugira ngo utangire gukoresha INDEGE." },
+  PAYMENT_IN_PROGRESS: {
+    en: "A payment is already waiting for approval. Finish or cancel it first.",
+    rw: "Hari ubwishyu bugitegereje kwemezwa. Banza ubirangize cyangwa ubihagarike.",
+  },
+  ALREADY_PAID: { en: "This is already paid.", rw: "Ibi byamaze kwishyurwa." },
+  PAID_IN_APP: {
+    en: "This job is being paid through INDEGE, which records the payment itself.",
+    rw: "Aka kazi karimo kwishyurwa binyuze kuri INDEGE, ibyandika ubwayo.",
+  },
+  PAYMENT_LIMIT: { en: "Too many payment attempts. Try again later.", rw: "Wagerageje kwishyura inshuro nyinshi. Ongera ugerageze nyuma." },
+  PAYMENT_NOT_FOUND: { en: "We couldn't find this payment.", rw: "Ntitwabonye ubu bwishyu." },
   networkError: { en: "We can't reach INDEGE. Check your connection and try again.", rw: "Ntitubashije kugera kuri INDEGE. Reba interineti wongere ugerageze." },
   genericError: { en: "Something went wrong. Please try again.", rw: "Habaye ikibazo. Ongera ugerageze." },
 } as const;

@@ -2,8 +2,10 @@ import {
   Banknote,
   Bike,
   CalendarClock,
+  Camera,
   ChevronRight,
   CircleAlert,
+  Clapperboard,
   Clock,
   Flower2,
   Hammer,
@@ -43,6 +45,8 @@ export const CATEGORY_ICONS: Record<JobCategory, LucideIcon> = {
   COURIER: Bike,
   DOMESTIC: House,
   HOSPITALITY: UtensilsCrossed,
+  PHOTOGRAPHY: Camera,
+  VIDEO_EDITING: Clapperboard,
 };
 
 const STATUS_STYLES: Record<JobStatus, string> = {

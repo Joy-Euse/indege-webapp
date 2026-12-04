@@ -1,18 +1,23 @@
-import { Lock, type LucideIcon, Palette, ShieldCheck, UserRound } from "lucide-react";
+import { Lock, type LucideIcon, Palette, ShieldCheck, UserRound, Wallet } from "lucide-react";
 import type { ReactNode } from "react";
 import { NavLink, Outlet } from "react-router-dom";
+import { useAuth } from "../../auth/AuthContext";
 import { Dual, Stacked } from "../../components/Text";
 import type { StringKey } from "../../i18n/strings";
 
-const TABS: { to: string; icon: LucideIcon; label: StringKey }[] = [
+const TABS: { to: string; icon: LucideIcon; label: StringKey; workersOnly?: boolean }[] = [
   { to: "/settings/profile", icon: UserRound, label: "tabProfile" },
   { to: "/settings/privacy", icon: ShieldCheck, label: "tabPrivacy" },
   { to: "/settings/security", icon: Lock, label: "tabSecurity" },
+  { to: "/settings/payout", icon: Wallet, label: "tabPayout", workersOnly: true },
   { to: "/settings/appearance", icon: Palette, label: "tabAppearance" },
 ];
 
 /** Settings are the same on both sides of the app, and always about the signed-in user. */
 export function SettingsLayout() {
+  const { state } = useAuth();
+  const isWorker = state.user?.roles.includes("WORKER") ?? false;
+  const tabs = TABS.filter((tab) => !tab.workersOnly || isWorker);
   return (
     <div className="space-y-6">
       <div>
@@ -25,7 +30,7 @@ export function SettingsLayout() {
       <div className="lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8">
         <nav aria-label="Settings" className="-mx-4 mb-6 overflow-x-auto px-4 sm:mx-0 sm:px-0 lg:mb-0">
           <ul className="flex w-max gap-2 lg:sticky lg:top-24 lg:w-auto lg:flex-col lg:gap-1">
-            {TABS.map(({ to, icon: Icon, label }) => (
+            {tabs.map(({ to, icon: Icon, label }) => (
               <li key={to}>
                 <NavLink
                   to={to}

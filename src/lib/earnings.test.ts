@@ -30,6 +30,10 @@ describe("paymentStatus", () => {
     expect(paymentStatus({ ...done, paidAt })).toBe("TO_CONFIRM");
     expect(paymentStatus({ ...done, paidAt, paymentDisputedAt: "2026-11-19T11:00:00Z" })).toBe("DISPUTED");
     expect(paymentStatus({ ...done, paidAt, paymentConfirmedAt: "2026-11-19T12:00:00Z" })).toBe("RECEIVED");
+    // Paid through INDEGE: on its way until it reaches the worker's phone, whatever happens meanwhile.
+    expect(paymentStatus({ ...done, paidAt, payoutStatus: "PENDING" })).toBe("SENDING");
+    expect(paymentStatus({ ...done, paidAt, payoutStatus: "FAILED" })).toBe("SENDING");
+    expect(paymentStatus({ ...done, paidAt, payoutStatus: "SUCCEEDED", paymentConfirmedAt: paidAt })).toBe("RECEIVED");
   });
 });
 

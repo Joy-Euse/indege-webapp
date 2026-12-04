@@ -10,7 +10,9 @@ export type JobCategory =
   | "MOVING"
   | "COURIER"
   | "DOMESTIC"
-  | "HOSPITALITY";
+  | "HOSPITALITY"
+  | "PHOTOGRAPHY"
+  | "VIDEO_EDITING";
 
 export interface Job {
   id: string;
@@ -32,34 +34,41 @@ export interface Job {
   paidAt?: string | null;
   paymentConfirmedAt?: string | null;
   paymentDisputedAt?: string | null;
+  /** Set when the wage was paid through INDEGE: where sending it on to the worker stands. */
+  payoutStatus?: PayoutStatus | null;
 }
 
-export type PaymentMethod = "CASH" | "MOBILE_MONEY";
-export const PAYMENT_METHODS: readonly PaymentMethod[] = ["MOBILE_MONEY", "CASH"];
+export type PayoutStatus = "PENDING" | "SUCCEEDED" | "FAILED";
+
+/** Mobile money and card go through INDEGE. Cash is paid by hand and only recorded. */
+export type PaymentMethod = "CASH" | "MOBILE_MONEY" | "CARD";
 export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, StringKey> = {
   CASH: "payCash",
   MOBILE_MONEY: "payMobileMoney",
+  CARD: "payCard",
 };
 
 /**
- * Where a finished job's pay stands. Only the worker's confirmation makes it received, because
- * INDEGE does not handle the money.
+ * Where a finished job's pay stands. Paid through INDEGE, it is received once it reaches the
+ * worker's phone (SENDING until then). Paid by hand, only the worker's confirmation makes it received.
  */
-export type PaymentStatus = "UNPAID" | "TO_CONFIRM" | "DISPUTED" | "RECEIVED";
+export type PaymentStatus = "UNPAID" | "TO_CONFIRM" | "DISPUTED" | "SENDING" | "RECEIVED";
 
 export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, StringKey> = {
   UNPAID: "payStatusUnpaid",
   TO_CONFIRM: "payStatusToConfirm",
   DISPUTED: "payStatusDisputed",
+  SENDING: "payStatusSending",
   RECEIVED: "payStatusReceived",
 };
 
-type PaymentFields = Pick<Job, "status" | "paidAt" | "paymentConfirmedAt" | "paymentDisputedAt">;
+type PaymentFields = Pick<Job, "status" | "paidAt" | "paymentConfirmedAt" | "paymentDisputedAt" | "payoutStatus">;
 
 /** Null for a job that is not done. */
 export function paymentStatus(job: PaymentFields): PaymentStatus | null {
   if (job.status !== "COMPLETED") return null;
   if (job.paymentConfirmedAt) return "RECEIVED";
+  if (job.payoutStatus) return "SENDING";
   if (job.paymentDisputedAt) return "DISPUTED";
   return job.paidAt ? "TO_CONFIRM" : "UNPAID";
 }
@@ -82,6 +91,8 @@ export const OFFERED_CATEGORIES = [
   "COURIER",
   "DOMESTIC",
   "HOSPITALITY",
+  "PHOTOGRAPHY",
+  "VIDEO_EDITING",
 ] as const satisfies readonly JobCategory[];
 
 export const CATEGORY_LABELS: Record<JobCategory, StringKey> = {
@@ -93,6 +104,8 @@ export const CATEGORY_LABELS: Record<JobCategory, StringKey> = {
   COURIER: "categoryCourier",
   DOMESTIC: "categoryDomestic",
   HOSPITALITY: "categoryHospitality",
+  PHOTOGRAPHY: "categoryPhotography",
+  VIDEO_EDITING: "categoryVideoEditing",
 };
 
 export const STATUS_LABELS: Record<JobStatus, StringKey> = {

@@ -1,6 +1,14 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { api, refreshSession, type Session, setAccessToken, setSessionExpiredHandler, type User } from "../lib/api";
+import {
+  api,
+  refreshSession,
+  type Session,
+  setAccessToken,
+  setFeeDueHandler,
+  setSessionExpiredHandler,
+  type User,
+} from "../lib/api";
 
 type AuthState =
   | { status: "loading"; user: null }
@@ -16,7 +24,9 @@ interface AuthContextValue {
   endLocalSession: () => void;
   switchRole: (role: "CUSTOMER" | "WORKER") => Promise<User>;
   /** Keeps the signed-in user in step after a profile change, such as a new name. */
-  updateUser: (changes: Partial<Pick<User, "fullName">>) => void;
+  updateUser: (changes: Partial<Pick<User, "fullName" | "signupFeeDue">>) => void;
+  /** Gets a new access token, for example once the sign-up fee is paid, so it carries the change. */
+  reloadSession: () => Promise<User>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -39,13 +49,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     queryClient.clear();
   }, [queryClient]);
 
+  const updateUser = useCallback((changes: Partial<Pick<User, "fullName" | "signupFeeDue">>) => {
+    setState((current) =>
+      current.status === "authenticated" ? { status: "authenticated", user: { ...current.user, ...changes } } : current,
+    );
+  }, []);
+
+  const reloadSession = useCallback(async () => {
+    const session = await refreshSession();
+    startSession(session);
+    return session.user;
+  }, [startSession]);
+
   useEffect(() => {
     setSessionExpiredHandler(endLocalSession);
+    setFeeDueHandler(() => updateUser({ signupFeeDue: true }));
     // The access token lives in memory, so a page load restores it from the refresh cookie.
     refreshSession()
       .then(startSession)
       .catch(() => setState(ANONYMOUS));
-  }, [startSession, endLocalSession]);
+  }, [startSession, endLocalSession, updateUser]);
 
   const logout = useCallback(async () => {
     try {
@@ -64,15 +87,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [startSession],
   );
 
-  const updateUser = useCallback((changes: Partial<Pick<User, "fullName">>) => {
-    setState((current) =>
-      current.status === "authenticated" ? { status: "authenticated", user: { ...current.user, ...changes } } : current,
-    );
-  }, []);
-
   const value = useMemo(
-    () => ({ state, startSession, logout, endLocalSession, switchRole, updateUser }),
-    [state, startSession, logout, endLocalSession, switchRole, updateUser],
+    () => ({ state, startSession, logout, endLocalSession, switchRole, updateUser, reloadSession }),
+    [state, startSession, logout, endLocalSession, switchRole, updateUser, reloadSession],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

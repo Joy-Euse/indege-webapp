@@ -1,11 +1,12 @@
 import { lazy } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
-import { AnonymousOnly, HomeRedirect, RequireActiveRole, RequireAuth } from "./auth/routes";
+import { AnonymousOnly, HomeRedirect, RequireActiveRole, RequireAuth, RequireSignupPaid } from "./auth/routes";
 import { AppShell } from "./components/AppShell";
 import { CustomerHome } from "./pages/customer/CustomerHome";
 import { JobDetails } from "./pages/customer/JobDetails";
 import { MyJobs } from "./pages/customer/MyJobs";
 import { ForgotPassword } from "./pages/ForgotPassword";
+import { JoinPay } from "./pages/JoinPay";
 import { LegalPlaceholder } from "./pages/LegalPlaceholder";
 import { Login } from "./pages/Login";
 import { Register } from "./pages/Register";
@@ -35,6 +36,9 @@ const AppearanceSettings = lazy(() =>
   import("./pages/settings/AppearanceSettings").then((m) => ({ default: m.AppearanceSettings })),
 );
 const SecuritySettings = lazy(() => import("./pages/settings/SecuritySettings").then((m) => ({ default: m.SecuritySettings })));
+const PayoutSettings = lazy(() => import("./pages/settings/PayoutSettings").then((m) => ({ default: m.PayoutSettings })));
+const PayReturn = lazy(() => import("./pages/PayReturn").then((m) => ({ default: m.PayReturn })));
+const TestCardCheckout = lazy(() => import("./pages/TestCardCheckout").then((m) => ({ default: m.TestCardCheckout })));
 
 export function App() {
   return (
@@ -50,6 +54,12 @@ export function App() {
       </Route>
 
       <Route element={<RequireAuth />}>
+        {/* Open before the sign-up fee is paid. */}
+        <Route path="/join/pay" element={<JoinPay />} />
+        <Route path="/pay/test-card/:id" element={<TestCardCheckout />} />
+        <Route path="/pay/:id" element={<PayReturn />} />
+
+        <Route element={<RequireSignupPaid />}>
         <Route element={<AppShell />}>
           <Route path="/customer" element={<RequireActiveRole role="CUSTOMER" />}>
             <Route index element={<CustomerHome />} />
@@ -76,7 +86,9 @@ export function App() {
             <Route path="privacy" element={<PrivacySettings />} />
             <Route path="security" element={<SecuritySettings />} />
             <Route path="appearance" element={<AppearanceSettings />} />
+            <Route path="payout" element={<PayoutSettings />} />
           </Route>
+        </Route>
         </Route>
       </Route>
 
